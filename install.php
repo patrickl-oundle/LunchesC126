@@ -47,7 +47,7 @@ Orderdate DATETIME
 );
 ");
 $stmt->execute();
-echo("order table made");
+echo("order table made<br>");
 
 $stmt=$conn->prepare("DROP TABLE IF EXISTS tblbasket;
 CREATE TABLE tblbasket
@@ -58,5 +58,5 @@ PRIMARY KEY (OrderID, FoodID)
 );
 ");
 $stmt->execute();
-echo("basket table made");
+echo("basket table made<br>");
 ?>
