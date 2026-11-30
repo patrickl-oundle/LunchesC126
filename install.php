@@ -46,7 +46,7 @@ UserID INT(4) NOT NULL,
 Orderdate DATETIME
 );
 ");
-$stmt1->execute();
+$stmt->execute();
 echo("order table made");
 
 $stmt1=$conn->prepare("DROP TABLE IF EXISTS tblbasket;
@@ -57,6 +57,6 @@ FoodID INT(4) NOT NULL,
 PRIMARY KEY (OrderID, FoodID)
 );
 ");
-$stmt1->execute();
+$stmt->execute();
 echo("basket table made");
 ?>
