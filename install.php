@@ -1,7 +1,7 @@
 <?php
 $servername = "localhost";
 $username = "root";
-$password = "password";
+$password = "KIRKY";
 
 $conn=new PDO("mysql:host=$servername", $username, $password);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -25,4 +25,28 @@ Username VARCHAR(20) NOT NULL);
 ");
 $stmt->execute();
 echo("tbluser made");
+
+$stmt= $conn->prepare("DROP TABLE IF EXISTS tblfood;
+CREATE TABLE tblfood
+(FoodID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+Name VARCHAR(40) NOT NULL,
+Description VARCHAR(200) NOT NULL,
+Category VARCHAR(20) NOT NULL,
+Price DECIMAL (15,2) NOT NULL);
+");
+$stmt->execute();
+echo("Food table made");
+
+
+
+$stmt1=$conn->prepare("DROP TABLE IF EXISTS tblorder;
+   CREATE TABLE tblorder
+    (OrderID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    Status  VARCHAR(20) NOT NULL,
+    UserID INT(4) NOT NULL,
+    Orderdate DATETIME
+    );
+    ");
+    $stmt1->execute();
+    echo("order table made");
 ?>
