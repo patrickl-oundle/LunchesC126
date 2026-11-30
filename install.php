@@ -11,6 +11,7 @@ echo "Database created successfully<br>";
 $sql = "USE lunchesc126";
 $conn->exec($sql);
 echo "Using database lunchesc126<br>";
+
 $stmt = $conn->prepare("DROP TABLE IF EXISTS tblusers;
 CREATE TABLE tblusers
 (UserID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
