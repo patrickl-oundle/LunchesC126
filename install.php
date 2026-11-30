@@ -49,4 +49,15 @@ $stmt1=$conn->prepare("DROP TABLE IF EXISTS tblorder;
     ");
     $stmt1->execute();
     echo("order table made");
+
+$stmt1=$conn->prepare("DROP TABLE IF EXISTS tblbasket;
+CREATE TABLE tblbasket
+(OrderID INT(4) NOT NULL,
+Quantity  INT(2) DEFAULT 1,
+FoodID INT(4) NOT NULL,
+PRIMARY KEY (OrderID, FoodID)
+);
+");
+$stmt1->execute();
+echo("basket table made");
 ?>
